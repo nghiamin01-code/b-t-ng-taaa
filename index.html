@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hộp Quà Bí Ẩn - Bấm Để Xem</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #f59e0b;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 25px;
+        }
+
+        /* Khu vực hiển thị ô ảnh */
+        .box-wrapper {
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 25px auto;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        /* Khi click vào sẽ kích hoạt lật */
+        .box-wrapper.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Mặt trước: Gợi cảm giác tò mò bí ẩn */
+        .card-front {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            border: 3px solid #f472b6;
+            color: white;
+            font-size: 70px;
+        }
+
+        .card-front:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.6);
+        }
+
+        /* Mặt sau: Hiện bức ảnh troll của bạn */
+        .card-back {
+            background: #000;
+            transform: rotateY(180deg);
+            border: 3px solid #3b82f6;
+        }
+
+        .card-back img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Giúp ảnh khít và đẹp trong ô vuông */
+        }
+
+        .msg-box {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #38bdf8;
+            min-height: 54px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        /* Âm thanh troll bí mật (Tùy chọn) */
+        .laugh-text {
+            color: #ef4444 !important;
+            font-size: 20px;
+            animation: pulse 0.3s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>MÓN QUÀ BẤT NGỜ 🎁</h1>
+    <div class="subtitle">Bấm vào ô vuông bên dưới để lật mở điều bí mật!</div>
+
+    <div class="box-wrapper" id="trollBox" onclick="flipCard()">
+        <div class="card-inner">
+            <div class="card-front">❓</div>
+            <div class="card-back">
+                <img src="https://i.postimg.cc/rmmDLgrD/Anh-chup-man-hinh-2026-05-22-130918.png" alt="Troll Image">
+            </div>
+        </div>
+    </div>
+
+    <div class="msg-box" id="msgBox">
+        Đang chờ bạn mở quà... Đừng sợ!
+    </div>
+</div>
+
+<script>
+    function flipCard() {
+        const box = document.getElementById('trollBox');
+        const msg = document.getElementById('msgBox');
+        
+        // Nếu đã lật rồi thì bấm lại sẽ lật ngược lại để troll tiếp
+        if (box.classList.contains('flipped')) {
+            box.classList.remove('flipped');
+            msg.innerHTML = "Lật lại rồi hả? Bấm tiếp đi xem nào! 😏";
+            msg.classList.remove('laugh-text');
+        } else {
+            box.classList.add('flipped');
+            msg.innerHTML = "BẤT NGỜ CHƯA BÀ GIÀ!!! 🤣🤣💀";
+            msg.classList.add('laugh-text');
+        }
+    }
+</script>
+
+</body>
+</html>
